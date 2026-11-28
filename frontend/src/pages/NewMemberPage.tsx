@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Select,
 	SelectContent,
@@ -12,6 +13,14 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import api from "@/lib/api";
+
+const levelOptions = [
+	{ value: "BEGINNER", label: "Beginner" },
+	{ value: "INTERMEDIATE", label: "Intermediate" },
+	{ value: "HIGH_INTERMEDIATE", label: "High Intermediate" },
+	{ value: "ADVANCED", label: "Advanced" },
+	{ value: "PROFESSIONAL", label: "Professional" },
+];
 
 export default function NewMemberPage() {
 	const navigate = useNavigate();
@@ -24,8 +33,12 @@ export default function NewMemberPage() {
 		phone: "",
 		pronoun: "",
 		dob: "",
-		address: "",
+		street: "",
+		postcode: "",
+		place: "",
+		country: "",
 		level: "BEGINNER",
+		socialMediaConsent: false,
 	});
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,122 +74,99 @@ export default function NewMemberPage() {
 
 			<Card>
 				<CardContent className="pt-6">
-				<form onSubmit={handleSubmit} className="space-y-4">
-					<div className="grid grid-cols-2 gap-4">
-						<div className="space-y-2">
-							<Label htmlFor="firstName">First name</Label>
-							<Input
-								id="firstName"
-								name="firstName"
-								value={form.firstName}
-								onChange={handleChange}
-								required
-							/>
+					<form onSubmit={handleSubmit} className="space-y-4">
+						{/* Personal */}
+						<div className="grid grid-cols-2 gap-4">
+							<div className="space-y-2">
+								<Label htmlFor="firstName">First name</Label>
+								<Input id="firstName" name="firstName" value={form.firstName} onChange={handleChange} required />
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor="lastName">Last name</Label>
+								<Input id="lastName" name="lastName" value={form.lastName} onChange={handleChange} required />
+							</div>
 						</div>
+
 						<div className="space-y-2">
-							<Label htmlFor="lastName">Last name</Label>
-							<Input
-								id="lastName"
-								name="lastName"
-								value={form.lastName}
-								onChange={handleChange}
-								required
-							/>
+							<Label htmlFor="email">Email</Label>
+							<Input id="email" name="email" type="email" value={form.email} onChange={handleChange} required />
 						</div>
-					</div>
 
-					<div className="space-y-2">
-						<Label htmlFor="email">Email</Label>
-						<Input
-							id="email"
-							name="email"
-							type="email"
-							value={form.email}
-							onChange={handleChange}
-							required
-						/>
-					</div>
-
-					<div className="grid grid-cols-2 gap-4">
-						<div className="space-y-2">
-							<Label htmlFor="phone">Phone</Label>
-							<Input
-								id="phone"
-								name="phone"
-								value={form.phone}
-								onChange={handleChange}
-								required
-							/>
+						<div className="grid grid-cols-2 gap-4">
+							<div className="space-y-2">
+								<Label htmlFor="phone">Phone</Label>
+								<Input id="phone" name="phone" value={form.phone} onChange={handleChange} required />
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor="pronoun">Pronoun</Label>
+								<Input id="pronoun" name="pronoun" placeholder="she/her, he/him, they/them" value={form.pronoun} onChange={handleChange} required />
+							</div>
 						</div>
-						<div className="space-y-2">
-							<Label htmlFor="pronoun">Pronoun</Label>
-							<Input
-								id="pronoun"
-								name="pronoun"
-								placeholder="she/her, he/him, they/them"
-								value={form.pronoun}
-								onChange={handleChange}
-								required
-							/>
+
+						<div className="grid grid-cols-2 gap-4">
+							<div className="space-y-2">
+								<Label htmlFor="dob">Date of birth</Label>
+								<Input id="dob" name="dob" type="date" value={form.dob} onChange={handleChange} required />
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor="level">Level</Label>
+								<Select value={form.level} onValueChange={(v) => setForm({ ...form, level: v })}>
+									<SelectTrigger><SelectValue /></SelectTrigger>
+									<SelectContent>
+										{levelOptions.map((o) => (
+											<SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</div>
 						</div>
-					</div>
 
-					<div className="grid grid-cols-2 gap-4">
-						<div className="space-y-2">
-							<Label htmlFor="dob">Date of birth</Label>
-							<Input
-								id="dob"
-								name="dob"
-								type="date"
-								value={form.dob}
-								onChange={handleChange}
-								required
-							/>
+						{/* Address */}
+						<div className="grid grid-cols-3 gap-4">
+							<div className="col-span-2 space-y-2">
+								<Label htmlFor="street">Street and house no.</Label>
+								<Input id="street" name="street" value={form.street} onChange={handleChange} />
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor="postcode">Postcode</Label>
+								<Input id="postcode" name="postcode" value={form.postcode} onChange={handleChange} />
+							</div>
 						</div>
-						<div className="space-y-2">
-							<Label htmlFor="level">Level</Label>
-							<Select
-								value={form.level}
-								onValueChange={(value) => setForm({ ...form, level: value })}
-							>
-								<SelectTrigger>
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="BEGINNER">Beginner</SelectItem>
-									<SelectItem value="INTERMEDIATE">Intermediate</SelectItem>
-									<SelectItem value="ADVANCED">Advanced</SelectItem>
-								</SelectContent>
-							</Select>
+
+						<div className="grid grid-cols-2 gap-4">
+							<div className="space-y-2">
+								<Label htmlFor="place">Place</Label>
+								<Input id="place" name="place" value={form.place} onChange={handleChange} />
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor="country">Country</Label>
+								<Input id="country" name="country" value={form.country} onChange={handleChange} />
+							</div>
 						</div>
-					</div>
 
-					<div className="space-y-2">
-						<Label htmlFor="address">Address</Label>
-						<Input
-							id="address"
-							name="address"
-							value={form.address}
-							onChange={handleChange}
-							required
-						/>
-					</div>
+						{/* Consent */}
+						<div className="space-y-3 pt-2">
+							<div className="flex items-center gap-3">
+								<Checkbox
+									id="socialMediaConsent"
+									checked={form.socialMediaConsent}
+									onCheckedChange={(checked) => setForm({ ...form, socialMediaConsent: !!checked })}
+								/>
+								<Label htmlFor="socialMediaConsent" className="cursor-pointer">Social media consent</Label>
+							</div>
+						</div>
 
-					{error && <p className="text-sm text-destructive">{error}</p>}
+						{error && <p className="text-sm text-destructive">{error}</p>}
 
-					<div className="flex gap-2 pt-2">
-						<Button type="submit" disabled={loading}>
-							{loading ? "Adding..." : "Add member"}
-						</Button>
-						<Button
-							type="button"
-							variant="outline"
-							onClick={() => navigate("/members")}
-						>
-							Cancel
-						</Button>
-					</div>
-				</form>
+						<div className="flex gap-2 pt-2">
+							<Button type="submit" disabled={loading}>
+								{loading ? "Adding..." : "Add member"}
+							</Button>
+							<Button type="button" variant="outline" onClick={() => navigate("/members")}>
+								Cancel
+							</Button>
+						</div>
+					</form>
 				</CardContent>
 			</Card>
 		</div>

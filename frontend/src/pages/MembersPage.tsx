@@ -193,7 +193,9 @@ export default function MembersPage() {
 						<SelectItem value="ALL">All levels</SelectItem>
 						<SelectItem value="BEGINNER">Beginner</SelectItem>
 						<SelectItem value="INTERMEDIATE">Intermediate</SelectItem>
+						<SelectItem value="HIGH_INTERMEDIATE">High Intermediate</SelectItem>
 						<SelectItem value="ADVANCED">Advanced</SelectItem>
+						<SelectItem value="PROFESSIONAL">Professional</SelectItem>
 					</SelectContent>
 				</Select>
 				<Select value={paymentStatus} onValueChange={(v) => updateParams({ paymentStatus: v === "ALL" ? "" : v, page: "1" })}>
