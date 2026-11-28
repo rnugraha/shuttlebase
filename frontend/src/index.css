@@ -5,6 +5,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Slightly larger small text for comfortable reading (defaults: xs 12px, sm 14px) */
+@theme {
+	--text-xs: 0.875rem; /* 14px */
+	--text-xs--line-height: 1.25rem;
+	--text-sm: 0.9375rem; /* 15px */
+	--text-sm--line-height: 1.375rem;
+}
+
 @theme inline {
 	--font-heading: var(--font-sans);
 	--font-sans: "Inter Variable", sans-serif;
