@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -35,6 +36,7 @@ type Member = {
 	place: string | null;
 	country: string | null;
 	photoUrl: string | null;
+	description: string | null;
 	socialMediaConsent: boolean;
 	level: string;
 	status: string;
@@ -64,7 +66,7 @@ export default function MemberDetailPage() {
 		});
 	}, [id]);
 
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		setForm({ ...form, [e.target.name]: e.target.value });
 	};
 
@@ -185,6 +187,18 @@ export default function MemberDetailPage() {
 								<Label htmlFor="country">Country</Label>
 								<Input id="country" name="country" value={form.country || ""} onChange={handleChange} />
 							</div>
+						</div>
+
+						<div className="space-y-2">
+							<Label htmlFor="description">Description <span className="text-muted-foreground text-xs">(max 150 chars)</span></Label>
+							<Textarea
+								id="description"
+								name="description"
+								maxLength={150}
+								value={form.description || ""}
+								onChange={handleChange}
+								rows={3}
+							/>
 						</div>
 
 						{/* Status */}

@@ -16,6 +16,7 @@ export const createMemberSchema = z.object({
   place: z.string().optional(),
   country: z.string().optional(),
   photoUrl: z.string().optional(),
+  description: z.string().max(150).optional(),
   socialMediaConsent: z.boolean().optional(),
 });
 
@@ -31,6 +32,7 @@ export const updateMemberSchema = z.object({
   place: z.string().optional(),
   country: z.string().optional(),
   photoUrl: z.string().optional(),
+  description: z.string().max(150).optional(),
   socialMediaConsent: z.boolean().optional(),
   level: levelEnum.optional(),
   status: statusEnum.optional(),
