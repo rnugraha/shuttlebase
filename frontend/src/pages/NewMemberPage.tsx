@@ -14,6 +14,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import api from "@/lib/api";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 
 const levelOptions = [
 	{ value: "BEGINNER", label: "Beginner" },
@@ -26,6 +27,7 @@ const levelOptions = [
 export default function NewMemberPage() {
 	const navigate = useNavigate();
 	const [loading, setLoading] = useState(false);
+	const [photoUploading, setPhotoUploading] = useState(false);
 	const [error, setError] = useState("");
 	const [form, setForm] = useState({
 		firstName: "",
@@ -38,6 +40,7 @@ export default function NewMemberPage() {
 		postcode: "",
 		place: "",
 		country: "",
+		photoUrl: "",
 		description: "",
 		level: "BEGINNER",
 		socialMediaConsent: false,
@@ -45,6 +48,20 @@ export default function NewMemberPage() {
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		setForm({ ...form, [e.target.name]: e.target.value });
+	};
+
+	const handlePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		setPhotoUploading(true);
+		try {
+			const url = await uploadToCloudinary(file);
+			setForm((f) => ({ ...f, photoUrl: url }));
+		} catch {
+			setError("Photo upload failed");
+		} finally {
+			setPhotoUploading(false);
+		}
 	};
 
 	const handleSubmit = async (e: React.FormEvent) => {
@@ -156,6 +173,24 @@ export default function NewMemberPage() {
 								onChange={handleChange}
 								rows={3}
 							/>
+						</div>
+
+						<div className="space-y-2">
+							<Label htmlFor="photo">Photo</Label>
+							<div className="flex items-center gap-3">
+								{form.photoUrl && (
+									<img src={form.photoUrl} alt="Preview" className="w-12 h-12 rounded-full object-cover border" />
+								)}
+								<Input
+									id="photo"
+									type="file"
+									accept="image/*"
+									onChange={handlePhoto}
+									disabled={photoUploading}
+									className="cursor-pointer"
+								/>
+								{photoUploading && <span className="text-sm text-muted-foreground">Uploading...</span>}
+							</div>
 						</div>
 
 						{/* Consent */}
