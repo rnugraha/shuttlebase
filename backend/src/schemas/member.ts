@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+const levelEnum = z.enum(["BEGINNER", "INTERMEDIATE", "HIGH_INTERMEDIATE", "ADVANCED", "PROFESSIONAL"]);
+const statusEnum = z.enum(["ACTIVE", "INACTIVE", "PENDING", "WAITLIST", "TRYOUT"]);
+const paymentStatusEnum = z.enum(["PAID", "UNPAID", "OVERDUE", "EXEMPT"]);
+
 export const createMemberSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
@@ -7,7 +11,12 @@ export const createMemberSchema = z.object({
   phone: z.string().min(1, "Phone is required"),
   pronoun: z.string().min(1, "Pronoun is required"),
   dob: z.string().min(1, "Date of birth is required"),
-  address: z.string().min(1, "Address is required"),
+  street: z.string().optional(),
+  postcode: z.string().optional(),
+  place: z.string().optional(),
+  country: z.string().optional(),
+  photoUrl: z.string().optional(),
+  socialMediaConsent: z.boolean().optional(),
 });
 
 export const updateMemberSchema = z.object({
@@ -17,14 +26,18 @@ export const updateMemberSchema = z.object({
   phone: z.string().optional(),
   pronoun: z.string().optional(),
   dob: z.string().optional(),
-  address: z.string().optional(),
-  level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]).optional(),
-  status: z
-    .enum(["ACTIVE", "INACTIVE", "PENDING", "WAITLIST", "TRYOUT"])
-    .optional(),
-  paymentStatus: z.enum(["PAID", "UNPAID", "OVERDUE", "EXEMPT"]).optional(),
+  street: z.string().optional(),
+  postcode: z.string().optional(),
+  place: z.string().optional(),
+  country: z.string().optional(),
+  photoUrl: z.string().optional(),
+  socialMediaConsent: z.boolean().optional(),
+  level: levelEnum.optional(),
+  status: statusEnum.optional(),
+  paymentStatus: paymentStatusEnum.optional(),
   paidAt: z.string().optional(),
 });
 
+export { levelEnum, statusEnum, paymentStatusEnum };
 export type CreateMemberInput = z.infer<typeof createMemberSchema>;
 export type UpdateMemberInput = z.infer<typeof updateMemberSchema>;

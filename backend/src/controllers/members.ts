@@ -1,15 +1,15 @@
 import { FastifyRequest, FastifyReply } from "fastify";
 import { z } from "zod";
 import { prisma } from "../lib/prisma";
-import { createMemberSchema, updateMemberSchema } from "../schemas/member";
+import { createMemberSchema, updateMemberSchema, levelEnum, statusEnum, paymentStatusEnum } from "../schemas/member";
 
 const getMembersQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(10),
   search: z.string().optional(),
-  status: z.enum(["ACTIVE", "INACTIVE", "PENDING", "WAITLIST", "TRYOUT"]).optional(),
-  level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]).optional(),
-  paymentStatus: z.enum(["PAID", "UNPAID", "OVERDUE", "EXEMPT"]).optional(),
+  status: statusEnum.optional(),
+  level: levelEnum.optional(),
+  paymentStatus: paymentStatusEnum.optional(),
 });
 
 export const getMembers = async (req: FastifyRequest, reply: FastifyReply) => {

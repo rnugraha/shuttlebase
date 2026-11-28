@@ -19,20 +19,27 @@ model Member {
   email         String        @unique
   phone         String
   pronoun       String
-  dob           DateTime
-  address       String
-  level         Level         @default(BEGINNER)
-  status        MemberStatus  @default(PENDING)
-  paymentStatus PaymentStatus @default(UNPAID)
-  paidAt        DateTime?
-  joinedAt      DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  dob                DateTime
+  street             String?
+  postcode           String?
+  place              String?
+  country            String?
+  photoUrl           String?
+  socialMediaConsent Boolean       @default(false)
+  level              Level         @default(BEGINNER)
+  status             MemberStatus  @default(PENDING)
+  paymentStatus      PaymentStatus @default(UNPAID)
+  paidAt             DateTime?
+  joinedAt           DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
 }
 
 enum Level {
   BEGINNER
   INTERMEDIATE
+  HIGH_INTERMEDIATE
   ADVANCED
+  PROFESSIONAL
 }
 
 enum MemberStatus {
