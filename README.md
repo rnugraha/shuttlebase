@@ -62,6 +62,21 @@ npm run dev
 ```bash
 cd frontend
 pnpm install
+```
+
+Copy `.env.example` to `.env` and fill in the values:
+
+```env
+VITE_API_URL=http://localhost:3000
+VITE_CLOUDINARY_CLOUD=your-cloud-name
+VITE_CLOUDINARY_PRESET=your-unsigned-upload-preset
+```
+
+Member photos are uploaded directly from the browser to Cloudinary (see `src/lib/cloudinary.ts`), so the upload preset must be configured as **unsigned** in your Cloudinary settings.
+
+Start the dev server:
+
+```bash
 pnpm dev
 ```
 

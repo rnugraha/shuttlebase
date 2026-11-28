@@ -32,6 +32,8 @@ pnpm dev               # starts on port 5173
 
 **Frontend** (`frontend/.env`):
 - `VITE_API_URL` — backend base URL
+- `VITE_CLOUDINARY_CLOUD` — Cloudinary cloud name (member photo uploads)
+- `VITE_CLOUDINARY_PRESET` — Cloudinary unsigned upload preset
 
 ## Prisma 7 quirks
 
