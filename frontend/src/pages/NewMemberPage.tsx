@@ -13,6 +13,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import MemberPhoto from "@/components/MemberPhoto";
 import api from "@/lib/api";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 
@@ -93,6 +94,15 @@ export default function NewMemberPage() {
 
 			<Card>
 				<CardContent className="pt-6">
+					<div className="flex justify-center mb-6">
+						<MemberPhoto
+							photoUrl={form.photoUrl}
+							firstName={form.firstName}
+							lastName={form.lastName}
+							uploading={photoUploading}
+							onFileSelected={handlePhoto}
+						/>
+					</div>
 					<form onSubmit={handleSubmit} className="space-y-4">
 						{/* Personal */}
 						<div className="grid grid-cols-2 gap-4">
@@ -175,23 +185,6 @@ export default function NewMemberPage() {
 							/>
 						</div>
 
-						<div className="space-y-2">
-							<Label htmlFor="photo">Photo</Label>
-							<div className="flex items-center gap-3">
-								{form.photoUrl && (
-									<img src={form.photoUrl} alt="Preview" className="w-12 h-12 rounded-full object-cover border" />
-								)}
-								<Input
-									id="photo"
-									type="file"
-									accept="image/*"
-									onChange={handlePhoto}
-									disabled={photoUploading}
-									className="cursor-pointer"
-								/>
-								{photoUploading && <span className="text-sm text-muted-foreground">Uploading...</span>}
-							</div>
-						</div>
 
 						{/* Consent */}
 						<div className="space-y-3 pt-2">

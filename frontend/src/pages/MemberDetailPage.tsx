@@ -13,6 +13,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import MemberPhoto from "@/components/MemberPhoto";
 import api from "@/lib/api";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 
@@ -131,9 +132,19 @@ export default function MemberDetailPage() {
 
 			<Card>
 				<CardContent className="pt-6">
-					<h1 className="text-lg font-semibold mb-4">
-						{form.firstName} {form.lastName}
-					</h1>
+					<div className="flex flex-col items-center text-center mb-6">
+						<MemberPhoto
+							photoUrl={form.photoUrl}
+							firstName={form.firstName}
+							lastName={form.lastName}
+							uploading={photoUploading}
+							onFileSelected={handlePhoto}
+						/>
+						<h1 className="text-xl font-semibold mt-3">
+							{form.firstName} {form.lastName}
+						</h1>
+						<p className="text-sm text-muted-foreground">{form.email}</p>
+					</div>
 
 					<form onSubmit={handleSubmit} className="space-y-4">
 						{/* Personal */}
@@ -217,23 +228,6 @@ export default function MemberDetailPage() {
 							/>
 						</div>
 
-						<div className="space-y-2">
-							<Label htmlFor="photo">Photo</Label>
-							<div className="flex items-center gap-3">
-								{form.photoUrl && (
-									<img src={form.photoUrl} alt="Preview" className="w-12 h-12 rounded-full object-cover border" />
-								)}
-								<Input
-									id="photo"
-									type="file"
-									accept="image/*"
-									onChange={handlePhoto}
-									disabled={photoUploading}
-									className="cursor-pointer"
-								/>
-								{photoUploading && <span className="text-sm text-muted-foreground">Uploading...</span>}
-							</div>
-						</div>
 
 						{/* Status */}
 						<div className="grid grid-cols-2 gap-4">
