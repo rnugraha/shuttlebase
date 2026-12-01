@@ -26,6 +26,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import api from "@/lib/api";
+import { paymentColors, statusColors } from "@/lib/memberStatus";
 
 type Member = {
 	id: number;
@@ -38,21 +39,6 @@ type Member = {
 	status: string;
 	paymentStatus: string;
 	joinedAt: string;
-};
-
-const statusColors: Record<string, string> = {
-	ACTIVE: "bg-green-100 text-green-800",
-	INACTIVE: "bg-gray-100 text-gray-800",
-	PENDING: "bg-yellow-100 text-yellow-800",
-	WAITLIST: "bg-blue-100 text-blue-800",
-	TRYOUT: "bg-purple-100 text-purple-800",
-};
-
-const paymentColors: Record<string, string> = {
-	PAID: "bg-green-100 text-green-800",
-	UNPAID: "bg-red-100 text-red-800",
-	OVERDUE: "bg-orange-100 text-orange-800",
-	EXEMPT: "bg-gray-100 text-gray-800",
 };
 
 const columns: ColumnDef<Member>[] = [

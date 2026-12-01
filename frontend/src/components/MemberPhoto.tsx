@@ -7,7 +7,7 @@ type Props = {
 	firstName?: string;
 	lastName?: string;
 	uploading?: boolean;
-	onFileSelected: (e: React.ChangeEvent<HTMLInputElement>) => void;
+	onFileSelected?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
 export default function MemberPhoto({
@@ -20,6 +20,25 @@ export default function MemberPhoto({
 	const inputRef = useRef<HTMLInputElement>(null);
 	const initials =
 		`${firstName?.[0] ?? ""}${lastName?.[0] ?? ""}`.toUpperCase() || "?";
+	const alt = `${firstName ?? ""} ${lastName ?? ""}`.trim() || "Member photo";
+
+	if (!onFileSelected) {
+		return (
+			<div className="size-48 rounded-full ring-4 ring-background shadow-lg">
+				{photoUrl ? (
+					<img
+						src={photoUrl}
+						alt={alt}
+						className="size-full rounded-full object-cover"
+					/>
+				) : (
+					<div className="flex size-full items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-3xl font-semibold text-primary">
+						{initials}
+					</div>
+				)}
+			</div>
+		);
+	}
 
 	return (
 		<div className="flex flex-col items-center gap-3">
@@ -33,9 +52,7 @@ export default function MemberPhoto({
 				{photoUrl ? (
 					<img
 						src={photoUrl}
-						alt={
-							`${firstName ?? ""} ${lastName ?? ""}`.trim() || "Member photo"
-						}
+						alt={alt}
 						className="size-full rounded-full object-cover"
 					/>
 				) : (
