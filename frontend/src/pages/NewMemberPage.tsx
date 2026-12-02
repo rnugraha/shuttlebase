@@ -47,7 +47,9 @@ export default function NewMemberPage() {
 		socialMediaConsent: false,
 	});
 
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+	const handleChange = (
+		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+	) => {
 		setForm({ ...form, [e.target.name]: e.target.value });
 	};
 
@@ -94,7 +96,7 @@ export default function NewMemberPage() {
 
 			<Card>
 				<CardContent className="pt-6">
-					<div className="flex justify-center mb-6">
+					<div className="flex mb-6">
 						<MemberPhoto
 							photoUrl={form.photoUrl}
 							firstName={form.firstName}
@@ -108,42 +110,88 @@ export default function NewMemberPage() {
 						<div className="grid grid-cols-2 gap-4">
 							<div className="space-y-2">
 								<Label htmlFor="firstName">First name</Label>
-								<Input id="firstName" name="firstName" value={form.firstName} onChange={handleChange} required />
+								<Input
+									id="firstName"
+									name="firstName"
+									value={form.firstName}
+									onChange={handleChange}
+									required
+								/>
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="lastName">Last name</Label>
-								<Input id="lastName" name="lastName" value={form.lastName} onChange={handleChange} required />
+								<Input
+									id="lastName"
+									name="lastName"
+									value={form.lastName}
+									onChange={handleChange}
+									required
+								/>
 							</div>
 						</div>
 
 						<div className="space-y-2">
 							<Label htmlFor="email">Email</Label>
-							<Input id="email" name="email" type="email" value={form.email} onChange={handleChange} required />
+							<Input
+								id="email"
+								name="email"
+								type="email"
+								value={form.email}
+								onChange={handleChange}
+								required
+							/>
 						</div>
 
 						<div className="grid grid-cols-2 gap-4">
 							<div className="space-y-2">
 								<Label htmlFor="phone">Phone</Label>
-								<Input id="phone" name="phone" value={form.phone} onChange={handleChange} required />
+								<Input
+									id="phone"
+									name="phone"
+									value={form.phone}
+									onChange={handleChange}
+									required
+								/>
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="pronoun">Pronoun</Label>
-								<Input id="pronoun" name="pronoun" placeholder="she/her, he/him, they/them" value={form.pronoun} onChange={handleChange} required />
+								<Input
+									id="pronoun"
+									name="pronoun"
+									placeholder="she/her, he/him, they/them"
+									value={form.pronoun}
+									onChange={handleChange}
+									required
+								/>
 							</div>
 						</div>
 
 						<div className="grid grid-cols-2 gap-4">
 							<div className="space-y-2">
 								<Label htmlFor="dob">Date of birth</Label>
-								<Input id="dob" name="dob" type="date" value={form.dob} onChange={handleChange} required />
+								<Input
+									id="dob"
+									name="dob"
+									type="date"
+									value={form.dob}
+									onChange={handleChange}
+									required
+								/>
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="level">Level</Label>
-								<Select value={form.level} onValueChange={(v) => setForm({ ...form, level: v })}>
-									<SelectTrigger><SelectValue /></SelectTrigger>
+								<Select
+									value={form.level}
+									onValueChange={(v) => setForm({ ...form, level: v })}
+								>
+									<SelectTrigger>
+										<SelectValue />
+									</SelectTrigger>
 									<SelectContent>
 										{levelOptions.map((o) => (
-											<SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+											<SelectItem key={o.value} value={o.value}>
+												{o.label}
+											</SelectItem>
 										))}
 									</SelectContent>
 								</Select>
@@ -154,27 +202,52 @@ export default function NewMemberPage() {
 						<div className="grid grid-cols-3 gap-4">
 							<div className="col-span-2 space-y-2">
 								<Label htmlFor="street">Street and house no.</Label>
-								<Input id="street" name="street" value={form.street} onChange={handleChange} />
+								<Input
+									id="street"
+									name="street"
+									value={form.street}
+									onChange={handleChange}
+								/>
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="postcode">Postcode</Label>
-								<Input id="postcode" name="postcode" value={form.postcode} onChange={handleChange} />
+								<Input
+									id="postcode"
+									name="postcode"
+									value={form.postcode}
+									onChange={handleChange}
+								/>
 							</div>
 						</div>
 
 						<div className="grid grid-cols-2 gap-4">
 							<div className="space-y-2">
 								<Label htmlFor="place">Place</Label>
-								<Input id="place" name="place" value={form.place} onChange={handleChange} />
+								<Input
+									id="place"
+									name="place"
+									value={form.place}
+									onChange={handleChange}
+								/>
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="country">Country</Label>
-								<Input id="country" name="country" value={form.country} onChange={handleChange} />
+								<Input
+									id="country"
+									name="country"
+									value={form.country}
+									onChange={handleChange}
+								/>
 							</div>
 						</div>
 
 						<div className="space-y-2">
-							<Label htmlFor="description">Description <span className="text-muted-foreground text-xs">(max 150 chars)</span></Label>
+							<Label htmlFor="description">
+								Description{" "}
+								<span className="text-muted-foreground text-xs">
+									(max 150 chars)
+								</span>
+							</Label>
 							<Textarea
 								id="description"
 								name="description"
@@ -185,16 +258,19 @@ export default function NewMemberPage() {
 							/>
 						</div>
 
-
 						{/* Consent */}
 						<div className="space-y-3 pt-2">
 							<div className="flex items-center gap-3">
 								<Checkbox
 									id="socialMediaConsent"
 									checked={form.socialMediaConsent}
-									onCheckedChange={(checked) => setForm({ ...form, socialMediaConsent: !!checked })}
+									onCheckedChange={(checked) =>
+										setForm({ ...form, socialMediaConsent: !!checked })
+									}
 								/>
-								<Label htmlFor="socialMediaConsent" className="cursor-pointer">Social media consent</Label>
+								<Label htmlFor="socialMediaConsent" className="cursor-pointer">
+									Social media consent
+								</Label>
 							</div>
 						</div>
 
@@ -204,7 +280,11 @@ export default function NewMemberPage() {
 							<Button type="submit" disabled={loading}>
 								{loading ? "Adding..." : "Add member"}
 							</Button>
-							<Button type="button" variant="outline" onClick={() => navigate("/members")}>
+							<Button
+								type="button"
+								variant="outline"
+								onClick={() => navigate("/members")}
+							>
 								Cancel
 							</Button>
 						</div>

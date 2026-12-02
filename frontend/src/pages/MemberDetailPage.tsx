@@ -220,7 +220,7 @@ export default function MemberDetailPage() {
 
 			<Card>
 				<CardContent className="pt-6">
-					<div className="flex flex-col items-center text-center mb-6">
+					<div className="flex items-center gap-6 mb-6">
 						<MemberPhoto
 							photoUrl={editing ? form.photoUrl : member.photoUrl}
 							firstName={editing ? form.firstName : member.firstName}
@@ -228,32 +228,34 @@ export default function MemberDetailPage() {
 							uploading={photoUploading}
 							onFileSelected={editing ? handlePhoto : undefined}
 						/>
-						<h1 className="text-xl font-semibold mt-3">
-							{member.firstName} {member.lastName}
-							{member.pronoun && (
-								<span className="ml-2 text-sm font-normal text-muted-foreground">
-									{member.pronoun}
-								</span>
-							)}
-						</h1>
-						<p className="text-sm text-muted-foreground">{member.email}</p>
-						<div className="mt-3 flex gap-2">
-							<Badge className={statusColors[member.status]}>
-								{member.status}
-							</Badge>
-							<Badge className={paymentColors[member.paymentStatus]}>
-								{member.paymentStatus}
-							</Badge>
+						<div className="min-w-0">
+							<h1 className="text-2xl font-semibold">
+								{member.firstName} {member.lastName}
+								{member.pronoun && (
+									<span className="ml-2 text-sm font-normal text-muted-foreground">
+										{member.pronoun}
+									</span>
+								)}
+							</h1>
+							<p className="truncate text-sm text-muted-foreground">
+								{member.email}
+							</p>
+							<div className="mt-3 flex flex-wrap gap-2">
+								<Badge className={statusColors[member.status]}>
+									{member.status}
+								</Badge>
+								<Badge className={paymentColors[member.paymentStatus]}>
+									{member.paymentStatus}
+								</Badge>
+							</div>
 						</div>
 					</div>
 
 					{success && !editing && (
-						<p className="mb-4 text-center text-sm text-green-600">
-							Saved successfully!
-						</p>
+						<p className="mb-4 text-sm text-green-600">Saved successfully!</p>
 					)}
 					{error && !editing && (
-						<p className="mb-4 text-center text-sm text-destructive">{error}</p>
+						<p className="mb-4 text-sm text-destructive">{error}</p>
 					)}
 
 					{!editing ? (
