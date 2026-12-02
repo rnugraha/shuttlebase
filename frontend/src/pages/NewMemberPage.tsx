@@ -87,7 +87,7 @@ export default function NewMemberPage() {
 	};
 
 	return (
-		<div className="max-w-2xl mx-auto px-6 py-8 space-y-6">
+		<div className="max-w-2xl px-6 py-8 space-y-6">
 			<Button variant="ghost" size="sm" onClick={() => navigate("/members")}>
 				← Back
 			</Button>

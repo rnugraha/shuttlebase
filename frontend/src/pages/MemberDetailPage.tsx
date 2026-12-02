@@ -191,7 +191,7 @@ export default function MemberDetailPage() {
 		.join(", ");
 
 	return (
-		<div className="max-w-2xl mx-auto px-6 py-8 space-y-6">
+		<div className="max-w-2xl px-6 py-8 space-y-6">
 			<div className="flex items-center justify-between">
 				<Button variant="ghost" size="sm" onClick={() => navigate("/members")}>
 					← Back
