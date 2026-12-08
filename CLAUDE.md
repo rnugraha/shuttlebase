@@ -62,6 +62,17 @@ pnpm test   # runs vitest against real DB (requires DATABASE_URL in .env)
 
 Tests use Fastify `inject()` — no mocking. Each test cleans up after itself.
 
+**Never run tests against the Neon database.** Point `DATABASE_URL` at a local/throwaway Postgres.
+
+Test files run in parallel against the same DB, so each file must use its own admin email / fixture data.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and every PR:
+- **backend** — Postgres 16 service container, `prisma migrate deploy`, `tsc --noEmit`, `npm test`
+- **frontend** — `pnpm build` (includes `tsc -b`)
+- **lint** — `biome ci .` (currently `continue-on-error` until the existing lint backlog is fixed)
+
 ## Deployment
 
 - **Backend** → Railway. Port comes from `process.env.PORT` (Railway injects 8080). Railway networking must be set to port 8080.

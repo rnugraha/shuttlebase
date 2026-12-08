@@ -39,7 +39,10 @@ const memberFixture = {
   phone: "0411000000",
   pronoun: "they/them",
   dob: new Date("1995-01-01"),
-  address: "1 Test St, Sydney",
+  street: "1 Test St",
+  postcode: "3511 AA",
+  place: "Utrecht",
+  country: "Netherlands",
 };
 
 describe("GET /health", () => {
@@ -51,14 +54,17 @@ describe("GET /health", () => {
 });
 
 describe("GET /members", () => {
-  it("returns an array", async () => {
+  it("returns a paginated list", async () => {
     const res = await app.inject({
       method: "GET",
       url: "/members",
       headers: auth(),
     });
     expect(res.statusCode).toBe(200);
-    expect(Array.isArray(res.json())).toBe(true);
+    const body = res.json();
+    expect(Array.isArray(body.data)).toBe(true);
+    expect(body).toMatchObject({ page: 1, limit: 10 });
+    expect(typeof body.total).toBe("number");
   });
 
   it("returns 401 without token", async () => {
