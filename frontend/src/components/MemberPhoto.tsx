@@ -32,7 +32,7 @@ export default function MemberPhoto({
 						className="size-full rounded-full object-cover"
 					/>
 				) : (
-					<div className="flex size-full items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-3xl font-semibold text-primary">
+					<div className="flex size-full items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/5 text-3xl font-semibold text-primary">
 						{initials}
 					</div>
 				)}
@@ -56,7 +56,7 @@ export default function MemberPhoto({
 						className="size-full rounded-full object-cover"
 					/>
 				) : (
-					<div className="flex size-full items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-3xl font-semibold text-primary">
+					<div className="flex size-full items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-primary/5 text-3xl font-semibold text-primary">
 						{initials}
 					</div>
 				)}
