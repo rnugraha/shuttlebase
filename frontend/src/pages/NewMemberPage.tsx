@@ -16,14 +16,7 @@ import {
 import MemberPhoto from "@/components/MemberPhoto";
 import api from "@/lib/api";
 import { uploadToCloudinary } from "@/lib/cloudinary";
-
-const levelOptions = [
-	{ value: "BEGINNER", label: "Beginner" },
-	{ value: "INTERMEDIATE", label: "Intermediate" },
-	{ value: "HIGH_INTERMEDIATE", label: "High Intermediate" },
-	{ value: "ADVANCED", label: "Advanced" },
-	{ value: "PROFESSIONAL", label: "Professional" },
-];
+import { levelOptions } from "@/lib/memberLevel";
 
 export default function NewMemberPage() {
 	const navigate = useNavigate();
@@ -43,7 +36,7 @@ export default function NewMemberPage() {
 		country: "",
 		photoUrl: "",
 		description: "",
-		level: "BEGINNER",
+		level: "C_MINUS",
 		socialMediaConsent: false,
 	});
 

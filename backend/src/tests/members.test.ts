@@ -186,12 +186,12 @@ describe("PATCH /members/:id", () => {
       method: "PATCH",
       url: `/members/${memberId}`,
       headers: auth(),
-      payload: { firstName: "Updated", level: "ADVANCED" },
+      payload: { firstName: "Updated", level: "B_MINUS" },
     });
     expect(res.statusCode).toBe(200);
     const body = res.json();
     expect(body.firstName).toBe("Updated");
-    expect(body.level).toBe("ADVANCED");
+    expect(body.level).toBe("B_MINUS");
   });
 
   it("returns 400 for invalid email format", async () => {

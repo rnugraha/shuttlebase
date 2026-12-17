@@ -1,7 +1,20 @@
 import { z } from "zod";
 
-const levelEnum = z.enum(["BEGINNER", "INTERMEDIATE", "HIGH_INTERMEDIATE", "ADVANCED", "PROFESSIONAL"]);
-const statusEnum = z.enum(["ACTIVE", "INACTIVE", "PENDING", "WAITLIST", "TRYOUT"]);
+const levelEnum = z.enum([
+  "C_MINUS",
+  "C_PLUS",
+  "C_PLUS_PLUS",
+  "B_MINUS",
+  "B_PLUS",
+  "A",
+]);
+const statusEnum = z.enum([
+  "ACTIVE",
+  "INACTIVE",
+  "PENDING",
+  "WAITLIST",
+  "TRYOUT",
+]);
 const paymentStatusEnum = z.enum(["PAID", "UNPAID", "OVERDUE", "EXEMPT"]);
 
 export const createMemberSchema = z.object({
@@ -18,6 +31,10 @@ export const createMemberSchema = z.object({
   photoUrl: z.string().optional(),
   description: z.string().max(150).optional(),
   socialMediaConsent: z.boolean().optional(),
+  level: levelEnum.optional(),
+  status: statusEnum.optional(),
+  paymentStatus: paymentStatusEnum.optional(),
+  paidAt: z.string().optional(),
 });
 
 export const updateMemberSchema = z.object({

@@ -26,6 +26,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import api from "@/lib/api";
+import { levelLabel, levelOptions } from "@/lib/memberLevel";
 import { paymentColors, statusColors } from "@/lib/memberStatus";
 
 type Member = {
@@ -59,7 +60,7 @@ const columns: ColumnDef<Member>[] = [
 	{
 		accessorKey: "level",
 		header: "Level",
-		cell: ({ getValue }) => (getValue() as string).toLowerCase(),
+		cell: ({ getValue }) => levelLabel(getValue() as string),
 	},
 	{
 		accessorKey: "status",
@@ -177,11 +178,11 @@ export default function MembersPage() {
 					</SelectTrigger>
 					<SelectContent>
 						<SelectItem value="ALL">All levels</SelectItem>
-						<SelectItem value="BEGINNER">Beginner</SelectItem>
-						<SelectItem value="INTERMEDIATE">Intermediate</SelectItem>
-						<SelectItem value="HIGH_INTERMEDIATE">High Intermediate</SelectItem>
-						<SelectItem value="ADVANCED">Advanced</SelectItem>
-						<SelectItem value="PROFESSIONAL">Professional</SelectItem>
+						{levelOptions.map((o) => (
+							<SelectItem key={o.value} value={o.value}>
+								{o.label}
+							</SelectItem>
+						))}
 					</SelectContent>
 				</Select>
 				<Select value={paymentStatus} onValueChange={(v) => updateParams({ paymentStatus: v === "ALL" ? "" : v, page: "1" })}>

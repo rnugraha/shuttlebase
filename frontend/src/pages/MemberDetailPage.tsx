@@ -17,15 +17,8 @@ import {
 import MemberPhoto from "@/components/MemberPhoto";
 import api from "@/lib/api";
 import { uploadToCloudinary } from "@/lib/cloudinary";
+import { levelLabel, levelOptions } from "@/lib/memberLevel";
 import { paymentColors, statusColors } from "@/lib/memberStatus";
-
-const levelOptions = [
-	{ value: "BEGINNER", label: "Beginner" },
-	{ value: "INTERMEDIATE", label: "Intermediate" },
-	{ value: "HIGH_INTERMEDIATE", label: "High Intermediate" },
-	{ value: "ADVANCED", label: "Advanced" },
-	{ value: "PROFESSIONAL", label: "Professional" },
-];
 
 type Member = {
 	id: number;
@@ -48,9 +41,6 @@ type Member = {
 	paidAt: string | null;
 	joinedAt: string;
 };
-
-const levelLabel = (v?: string) =>
-	levelOptions.find((o) => o.value === v)?.label ?? v ?? "";
 
 const formatDate = (v?: string | null) =>
 	v ? new Date(v).toLocaleDateString("en-NL") : "";
