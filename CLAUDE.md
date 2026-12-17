@@ -48,7 +48,7 @@ pnpm dev               # starts on port 5173
 ```bash
 # From backend/
 npx prisma migrate dev     # apply migrations
-npx prisma migrate deploy  # production (Railway runs this manually)
+npx prisma migrate deploy  # production (Railway runs this as its pre-deploy command)
 npx prisma db seed         # seed admin + 10 members
 npx prisma studio          # browse data
 ```
@@ -76,6 +76,8 @@ Test files run in parallel against the same DB, so each file must use its own ad
 ## Deployment
 
 - **Backend** → Railway. Port comes from `process.env.PORT` (Railway injects 8080). Railway networking must be set to port 8080.
+- `backend/railway.json` sets `npx prisma migrate deploy` as the pre-deploy command, so migrations run before each new backend version goes live (a failed migration aborts the deploy). Railway does not follow the service Root Directory for config files: the service's config file path must be `/backend/railway.json`.
+- Deploy order for schema changes: backend (with migration) first, then frontend.
 - **Frontend** → Vercel. Set root directory to `frontend`, add `VITE_API_URL` env var pointing to Railway URL.
 - After deploying backend, update `FRONTEND_URL` in Railway to match Vercel URL (required for CORS).
 
